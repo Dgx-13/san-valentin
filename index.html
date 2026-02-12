@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti ❤️</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fce4ec; /* Fondo rosado suave */
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .gif-container {
+            margin-bottom: 20px;
+        }
+        
+        /* Puedes cambiar esta URL por un gif de gatitos o algo que le guste a ella */
+        img {
+            width: 200px;
+            border-radius: 10px;
+        }
+
+        .btn-container {
+            position: relative;
+            width: 100%;
+            height: 100px; /* Espacio para los botones */
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+
+        #yesBtn {
+            background-color: #d81b60;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #ad1457;
+        }
+
+        #noBtn {
+            background-color: #ffffff;
+            color: #d81b60;
+            border: 2px solid #d81b60;
+            position: absolute; /* Para poder moverlo libremente */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="gif-container">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3R6eW54ZXZ2Y3Z6b3Z6b3Z6b3Z6b3Z6b3Z6b3Z6/3o7TKoWXm3okO1kgHC/giphy.gif" alt="Cute GIF">
+    </div>
+
+    <h1 id="question">¿Quieres ser mi San Valentín?</h1>
+
+    <div class="btn-container">
+        <button id="yesBtn" onclick="acceptProposal()">¡Sí!</button>
+        <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const question = document.getElementById('question');
+
+        // Función para mover el botón 'No' aleatoriamente
+        function moveButton() {
+            // Obtener el ancho y alto de la ventana
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+
+            // Generar posición aleatoria dentro de la pantalla, evitando que se salga
+            const newX = Math.random() * (windowWidth - 100); 
+            const newY = Math.random() * (windowHeight - 100);
+
+            // Aplicar la nueva posición
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+        }
+
+        // Función cuando dice que Sí
+        function acceptProposal() {
+            // Cambiar el texto y ocultar los botones
+            question.innerHTML = "¡Sabía que dirías que sí! ❤️ Te amo.";
+            document.querySelector('.btn-container').style.display = 'none';
+            
+            // Opcional: Cambiar el GIF a uno de celebración
+            document.querySelector('img').src = "https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif";
+            
+            // Lanzar confeti (simulado simple cambiando el fondo)
+            document.body.style.backgroundColor = "#ffc1e3";
+        }
+    </script>
+</body>
+</html>
